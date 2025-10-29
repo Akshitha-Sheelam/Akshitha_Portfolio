@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portfolio</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+  
+    <header class="header">
+  <a href="index.html#home" class="logo">Portfolio</a>
+  <nav class="navbar">
+    <a href="#" class="active">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#achievements">Achievements</a>
+    <a href="index.html#internships">Internships</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+
+     <!-- Home Section -->
+    <section class="home">
+        <div class="home-content">
+            <h1>Hi, I'm <span>Akshitha</span></h1>
+            <h3>Python Full-Stack Developer (Aspiring)</h3>
+            <p>
+                I’m a Computer Science student at Samskruthi College of Engineering & Technology 
+                with 80% academic score. I’m passionate about learning new technologies, building 
+                real-world applications, and growing as a full-stack Python developer.
+            </p>
+            <div class="btn-box">
+<a href="#contact" class="btn">Let's Talk</a>
+
+            </div>
+        </div>
+    <!-- Profile Circle -->
+    <div class="home-img">
+        <div class="circle">
+            <img src="formal photo akshi.jpg" alt="Profile Picture">
+
+        </div>
+    </div>
+    </section>
+    <!-- About Section -->
+<section class="about" id="about">
+    <div class="about-img">
+        <img src="images/profile.jpg" alt="About Me Picture">
+    </div>
+    <div class="about-content">
+        <h2 class="heading">About <span>Me</span></h2>
+        <h3>Aspiring Python Full-Stack Developer</h3>
+        <p>I’m Sheelam Akshitha, a CSE student at Samskruthi College of Engineering and Technology with an 80% academic score. Passionate about Python and full-stack development, I love building real-time projects and exploring new ideas.
+ Inspired by Jack Ma’s speeches, I stay motivated and persistent in achieving my goals. While I sometimes find it hard to adapt to new environments, I actively overcome this by engaging with people and creating strong connections.
+ My vision is to grow as a Python Full-Stack Developer and contribute innovative solutions in a dynamic organization.
+        </p>
+       
+    </div>
+</section>
+<!-- Services Section -->
+  <section id="services" class="services">
+<h2 class="heading">My <span>Services</span></h2>
+  <div class="services-container">
+    <div class="service-box">
+      <i>🐍</i>
+      <h3>Python Development</h3>
+      <p>I develop efficient, scalable, and reusable Python programs for real-time applications.</p>
+    </div>
+
+    <div class="service-box">
+      <i>💻</i>
+      <h3>Full-Stack Development</h3>
+      <p>I can design both frontend and backend systems, integrating databases and APIs.</p>
+    </div>
+
+    <div class="service-box">
+      <i>&lt;/&gt;</i>
+      <h3>Web Development</h3>
+      <p>I create responsive and interactive websites using modern web technologies.</p>
+    </div>
+  </div>
+  <br><br><br>
+</section>
+<!--Skills section-->
+<section class="wrap" id="skills">
+    <h2 class="title">My Skills</h2>
+    <p class="subtitle">Technical Skills &amp; Professional Strengths</p>
+
+    <div class="grid">
+      <!-- Left: Technical skills -->
+      <div class="card">
+        <h3>Technical Skills</h3>
+
+        <div class="skill-row" data-percent="90">
+          <div class="skill-label"><span class="icon">🦊</span> HTML <span class="pct">90%</span></div>
+          <div class="bar"><div class="fill"></div></div>
+        </div>
+
+        <div class="skill-row" data-percent="60">
+          <div class="skill-label"><span class="icon">🎨</span> CSS <span class="pct">70%</span></div>
+          <div class="bar"><div class="fill"></div></div>
+        </div>
+
+        <div class="skill-row" data-percent="85">
+          <div class="skill-label"><span class="icon">🟨</span> JavaScript <span class="pct">80%</span></div>
+          <div class="bar"><div class="fill"></div></div>
+        </div>
+
+        <div class="skill-row" data-percent="50">
+          <div class="skill-label"><span class="icon">🐍</span> Python <span class="pct">50%</span></div>
+          <div class="bar"><div class="fill"></div></div>
+        </div>
+
+        
+      </div>
+
+      <!-- Right: Professional skills -->
+      <div class="card">
+        <h3>Professional Skills</h3>
+        <div class="circles">
+          <div class="cwrap">
+            <div class="circular" data-percent="90"><div class="inner"><div class="value">0%</div></div></div>
+            <div class="name">Creativity</div>
+          </div>
+          <div class="cwrap">
+            <div class="circular" data-percent="65"><div class="inner"><div class="value">0%</div></div></div>
+            <div class="name">Communication</div>
+          </div>
+          <div class="cwrap">
+            <div class="circular" data-percent="75"><div class="inner"><div class="value">0%</div></div></div>
+            <div class="name">Problem Solving</div>
+          </div>
+          <div class="cwrap">
+            <div class="circular" data-percent="85"><div class="inner"><div class="value">0%</div></div></div>
+            <div class="name">Teamwork</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--Skills section end-->
+
+  <!--Skills script-->
+  <script>
+    // Animate linear bars & circles when the section comes into view
+    const skillsSection = document.getElementById('skills');
+
+    const animateBars = () => {
+      document.querySelectorAll('.skill-row').forEach(row => {
+        const pct = +row.dataset.percent;
+        const fill = row.querySelector('.fill');
+        requestAnimationFrame(() => { fill.style.width = pct + '%'; });
+      });
+    };
+
+    const animateCircles = () => {
+      document.querySelectorAll('.circular').forEach(el => {
+        const target = +el.dataset.percent;
+        const valueEl = el.querySelector('.value');
+        const start = performance.now();
+        const duration = 1200; // ms
+        const tick = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+          const cur = Math.round(target * eased);
+          el.style.setProperty('--value', cur * 3.6); // 100% -> 360deg
+          valueEl.textContent = cur + '%';
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    };
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateBars();
+          animateCircles();
+          io.disconnect(); // run once
+        }
+      });
+    }, { threshold: 0.25 });
+
+    io.observe(skillsSection);
+  </script>
+  <!--skills script end-->
+<!-- Projects Section -->
+<section id="projects" class="projects">
+  <h2 class="heading">My <span>Projects</span></h2>
+
+  <div class="projects-container">
+
+    <!-- Project 1 -->
+    <div class="project-box">
+      <h3>Virtual Cursor</h3>
+      <p><strong>Tech:</strong> Python</p>
+      <p>A Python-based virtual cursor project that allows controlling 
+         the cursor using custom logic without physical mouse input.</p>
+      <a href="project1.html" class="btn">View Project</a>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-box">
+      <h3>Farm Connect Hub</h3>
+      <p><strong>Tech:</strong> HTML, CSS, JS, Python</p>
+      <p>A web-based platform connecting farmers and buyers, built with 
+         frontend technologies and a little Python for backend functionality.</p>
+      <a href="project2.html" class="btn">View Project</a>
+    </div>
+     <!-- Project 3 -->
+    <div class="project-box">
+      <h3>StudyMate AI</h3>
+      <p><strong>Tech:</strong> Python</p>
+      <p>StudyMate AI is an intelligent study assistant that helps students generate notes, answer questions, and summarize topics using AI.
+It enhances learning efficiency by providing quick, personalized academic support.</p>
+      <a href="project3.html" class="btn">View Project</a>
+    </div>
+
+  </div>
+</section>
+<!-- Certificates Section -->
+<section id="achievements" class="certificates">
+  <h2 class="heading">My <span>Certificates</span></h2>
+
+  <!-- Certificates Grid -->
+  <div class="certificates-container">
+    <div class="certificate-box" onclick="showCertificate('NSIC.jpg')">
+      <img src="NSIC.jpg" alt="NSIC Certificate">
+      <h3>NSIC</h3>
+    </div>
+    <div class="certificate-box" onclick="showCertificate('ideathon.jpg')">
+      <img src="ideathon.jpg" alt="Ideathon Certificate">
+      <h3>Ideathon</h3>
+    </div>
+    <div class="certificate-box" onclick="showCertificate('kyros.jpg')">
+      <img src="kyros.jpg" alt="KYROS Certificate">
+      <h3>KYROS Project Expo</h3>
+    </div>
+
+    
+
+    <div class="certificate-box" onclick="showCertificate('campus ambassador.jpg')">
+      <img src="campus ambassador.jpg" alt="Campus Ambassador Certificate">
+      <h3>Campus Ambassador</h3>
+    </div>
+
+    
+  </div>
+
+  <!-- Full Certificate Viewer -->
+  <div id="certificate-viewer" class="certificate-viewer">
+    <span class="close-btn" onclick="closeCertificate()">&times;</span>
+    <img id="full-certificate" src="">
+  </div>
+</section>
+<script>
+  function showCertificate(imageSrc) {
+    const viewer = document.getElementById("certificate-viewer");
+    const fullImg = document.getElementById("full-certificate");
+
+    viewer.style.display = "flex";  // show overlay
+    fullImg.src = imageSrc;
+  }
+
+  function closeCertificate() {
+    document.getElementById("certificate-viewer").style.display = "none";
+  }
+
+  // Close when clicking outside the certificate image
+  document.addEventListener("click", function(e) {
+    const viewer = document.getElementById("certificate-viewer");
+    const img = document.getElementById("full-certificate");
+
+    if (viewer.style.display === "flex" && e.target === viewer) {
+      closeCertificate();
+    }
+  });
+</script>
+
+
+  <!-- Internship Section -->
+<section id="internships" class="internship">
+  <h2 class="heading">My <span>Internships</span></h2>
+
+  <div class="internship-wrapper">
+    <!-- Internship 1 -->
+    <div class="internship-box" onclick="showInternship('voc.png')">
+      <img src="voc.png" alt="Vault of Codes Internship">
+      <h3>Vault Of Codes (Python Programming)</h3>
+    </div>
+
+    <!-- Internship 2 -->
+    <div class="internship-box" onclick="showInternship('smartbridge internship certificate.jpg')">
+      <img src="smartbridge internship certificate.jpg" alt="smartbridge(service now)">
+      <h3>SmartBridge(Service now)</h3>
+    </div>
+  </div>
+
+  <!-- Full Internship Certificate Viewer -->
+  <div id="internship-viewer" class="internship-viewer">
+    <span class="close-btn" onclick="closeInternship()">&times;</span>
+    <img id="full-internship" src="">
+  </div>
+</section>
+
+<script>
+  function showInternship(imageSrc) {
+    const viewer = document.getElementById("internship-viewer");
+    const fullImg = document.getElementById("full-internship");
+    viewer.style.display = "flex";
+    fullImg.src = imageSrc;
+  }
+
+  function closeInternship() {
+    document.getElementById("internship-viewer").style.display = "none";
+  }
+
+  // Close when clicking outside the certificate image
+  document.addEventListener("click", function(e) {
+    const viewer = document.getElementById("internship-viewer");
+    if (viewer.style.display === "flex" && e.target === viewer) {
+      closeInternship();
+    }
+  });
+</script>
+
+    <!-- contact section-->
+
+<section id="contact" class="contact">
+  <h2 class="heading">Contact <span>Me</span></h2>
+
+  <div class="contact-container">
+    <!-- Left Side -->
+    <div class="contact-info">
+      <h3>Let's Work Together</h3>
+      <p>
+        Feel free to reach out for collaborations, opportunities, or just a friendly hello.
+      </p>
+
+      <p><i class="bx bx-envelope"></i>akshithasheelam9676@gmail.com</p>
+      <p><i class="bx bx-phone"></i> 6304558598</p>
+
+      <!-- Social Media -->
+     <div class="social-icons">
+    <a href="https://www.facebook.com/sandhya.sheelam.92" target="_blank" rel="noopener noreferrer">
+        <i class="bx bxl-facebook"></i>
+    </a>
+    <a href="https://github.com/Akshitha-Sheelam" target="_blank" rel="noopener noreferrer">
+        <i class="bx bxl-github"></i>
+    </a>
+    <a href="https://www.instagram.com/sheelam_akshitha_/?hl=en" target="_blank" rel="noopener noreferrer">
+        <i class="bx bxl-instagram"></i>
+    </a>
+    <a href="https://www.linkedin.com/in/akshitha-sheelam-1889282b9/" target="_blank" rel="noopener noreferrer">
+        <i class="bx bxl-linkedin"></i>
+    </a>
+</div>
+
+    </div>
+
+    <!-- Right Side -->
+    <form class="contact-form">
+      <input type="text" name="name" placeholder="Enter Your Name" required>
+      <input type="email" name="email" placeholder="Enter Your Email" required>
+      <input type="text" name="subject" placeholder="Enter Your Subject" required>
+      <textarea name="message" placeholder="Enter Your Message" required></textarea>
+      <button type="submit" class="btn-submit">Submit</button>
+    </form>
+  </div>
+</section>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Cursor Project</title>
+  <link rel="stylesheet" href="../stylesheet.css">
+  <style>
+    /* CSS only here */
+    .project-page {
+      padding: 100px 10%;
+      background: #0d1117;
+      color: #ededed;
+      line-height: 1.6;
+    }
+    .project-page h1, .project-page h2, .project-page h3 {
+      color: #00abf0;
+    }
+    .project-container {
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .project-text {
+      flex: 1 1 50%;
+    }
+    .project-images {
+      flex: 1 1 40%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .project-images img {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid #00abf0;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #00abf0;
+      color: #111;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .back-btn:hover {
+      background: #00ffcc;
+    }
+    @media screen and (max-width: 900px) {
+      .project-container {
+        flex-direction: column;
+      }
+      .project-text, .project-images {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="project-page">
+  <div class="project-container">
+    <!-- Left: Text Content -->
+    <div class="project-text">
+      <h1>Virtual Cursor using Hand Gesture Recognition</h1>
+      <h2>Introduction</h2>
+      <p>The Virtual Cursor project allows users to control a computer cursor using natural hand gestures without a traditional mouse or touchpad. By leveraging computer vision and machine learning, it tracks hand movements in real time and translates them into precise cursor movements and click actions, providing a touchless and intuitive interface.</p>
+
+      <h2>Technologies and Modules Used</h2>
+      <ul>
+        <li><strong>Python:</strong> Primary programming language.</li>
+        <li><strong>MediaPipe:</strong> Detects and tracks hand landmarks with high accuracy.</li>
+        <li><strong>OpenCV:</strong> Captures and processes real-time video frames.</li>
+        <li><strong>Autopy:</strong> Automates mouse movements and click actions.</li>
+        <li><strong>Numpy:</strong> Performs calculations to map hand coordinates to screen positions.</li>
+      </ul>
+
+      <h2>Working Principle</h2>
+      <ol>
+        <li>Capture real-time video from the webcam using OpenCV.</li>
+        <li>Detect 21 hand landmarks using MediaPipe.</li>
+        <li>Map hand positions to screen coordinates using Numpy.</li>
+        <li>Move cursor according to the index fingertip position.</li>
+        <li>Recognize gestures for clicks and execute them via Autopy.</li>
+      </ol>
+      <h2>Gesture Control Details</h2>
+
+<p>
+The Virtual Cursor system recognizes multiple hand gestures to perform different cursor actions, making it interactive and versatile.
+</p>
+
+<h2>Index Finger Movement</h2>
+<p>
+The cursor follows the position of the index fingertip in real time. Moving the index finger across the camera frame moves the cursor on the screen proportionally.
+</p>
+
+<h2>Click Gesture (Pinch)</h2>
+<p>
+Pinching the index finger and thumb together simulates a left mouse click. The system measures the distance between the thumb and index fingertip landmarks; when the distance is below a set threshold, it triggers a click.
+</p>
+
+<h2>Double Click</h2>
+<p>
+Performing the pinch gesture twice rapidly executes a double click action.
+</p>
+
+<h2>Right Click</h2>
+<p>
+Using the index and middle fingers together with the thumb triggers a right-click action.
+</p>
+
+<h2>Scroll</h2>
+<p>
+Moving two fingers vertically can simulate scrolling up and down within applications.
+</p>
+
+<h2>Drag and Drop</h2>
+<p>
+Holding the pinch gesture while moving the hand allows drag-and-drop functionality, mimicking click-and-hold behavior.
+</p>
+
+<h2>Custom Gestures</h2>
+<p>
+Additional gestures can be added, such as open palm for hover or fist for pause, allowing flexibility for specific use cases.
+</p>
+
+<h2>Technical Implementation</h2>
+<p>
+The system uses MediaPipe Hands to detect 21 landmarks on each hand. Numpy calculates distances and angles between fingertips and joints to identify gestures. Autopy executes the corresponding mouse actions based on detected gestures. Gesture recognition thresholds are adjustable for sensitivity, ensuring accurate control in different lighting and camera conditions.
+</p>
+
+<h2>User Experience</h2>
+<p>
+Provides a smooth and responsive interface with minimal lag. Enables touch-free interaction, which is hygienic and accessible. Suitable for applications like presentations, public kiosks, AR/VR interactions, and assistive technology for users with mobility challenges.
+</p>
+
+
+      <h2>Key Features</h2>
+      <ul>
+        <li>Real-time hand tracking and gesture recognition.</li>
+        <li>Gesture-based cursor movement and click simulation.</li>
+        <li>Touchless interface requiring no physical mouse.</li>
+        <li>Customizable and expandable for additional gestures.</li>
+      </ul>
+
+      <h2>Applications & Benefits</h2>
+      <ul>
+        <li>Medical environments to reduce surface contact.</li>
+        <li>Presentations for remote slide control.</li>
+        <li>Public kiosks for touchless navigation.</li>
+        <li>Assistive technology for people with mobility limitations.</li>
+      </ul>
+
+      <a href="../index.html#projects" class="back-btn">← Back to Portfolio</a>
+    </div>
+
+    <!-- Right: Images -->
+    <div class="project-images">
+      <img src="virtual cursor 2 fing pic.png" alt="Virtual Cursor Demo 1">
+      <img src="virtual cursor pic 3.jpeg" alt="Virtual Cursor Demo 2">
+      <img src="virtual cursor pic2.jpeg" alt="Virtual Cursor Demo 1">
+      <img src="virtual cursor pic4.png" alt="Virtual Cursor Demo 2">
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
